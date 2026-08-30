@@ -91,10 +91,20 @@ better-actuator-models = { git = "https://github.com/Rhoban/bam.git", branch = "
 # CUDA via its nvidia-*-cu12 deps — that resolution is unchanged.
 torch = [
   { index = "pytorch-cu129", marker = "sys_platform == 'linux' and platform_machine == 'aarch64'" },
+  # Windows PyPI torch wheels are CPU-only too (same failure mode as aarch64):
+  # torch.version.cuda is None -> mjlab select_gpus() IndexError. cu129 carries
+  # no 2.9.1 win_amd64 wheel (only 2.9.0), so Windows rides cu128 — still the
+  # same CUDA 12.x major as warp's bundled toolkit, keeping the interop rule.
+  { index = "pytorch-cu128", marker = "sys_platform == 'win32'" },
 ]
 
 [[tool.uv.index]]
 name = "pytorch-cu129"
 url = "https://download.pytorch.org/whl/cu129"
 # explicit: only packages that name this index resolve from it.
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
 explicit = true
