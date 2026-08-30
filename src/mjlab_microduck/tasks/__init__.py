@@ -19,6 +19,10 @@ from .microduck_velocity_env_cfg import (
     make_microduck_velocity_env_cfg,
     MicroduckRlCfg,
 )
+from .microduck_sprint_env_cfg import (
+    make_microduck_sprint_env_cfg,
+    MicroduckSprintRlCfg,
+)
 from .microduck_standup_env_cfg import (
     make_microduck_standup_env_cfg,
     MicroduckStandUpRlCfg,
@@ -83,6 +87,16 @@ register_mjlab_task(
     env_cfg=make_microduck_velocity_env_cfg(rough=True),
     play_env_cfg=make_microduck_velocity_env_cfg(play=True, rough=True),
     rl_cfg=MicroduckRlCfg,
+    runner_cls=MicroduckOnPolicyRunner,
+)
+
+# Sprint — run forward as fast as physically possible (velocity recipe with
+# forward-only high commands + dense tanh speed reward).
+register_mjlab_task(
+    task_id="Mjlab-Sprint-Flat-MicroDuck",
+    env_cfg=make_microduck_sprint_env_cfg(),
+    play_env_cfg=make_microduck_sprint_env_cfg(play=True),
+    rl_cfg=MicroduckSprintRlCfg,
     runner_cls=MicroduckOnPolicyRunner,
 )
 
@@ -246,6 +260,7 @@ _BL_ROLLERS = MICRODUCK_ROLLERS_BACKLASH_ROBOT_CFG
 _BACKLASH_TASKS = (
     ("Mjlab-Velocity-Flat-Backlash-MicroDuck", make_microduck_velocity_env_cfg, {}, MicroduckRlCfg, _BL_WALK),
     ("Mjlab-Velocity-Rough-Backlash-MicroDuck", make_microduck_velocity_env_cfg, {"rough": True}, MicroduckRlCfg, _BL_WALK),
+    ("Mjlab-Sprint-Flat-Backlash-MicroDuck", make_microduck_sprint_env_cfg, {}, MicroduckSprintRlCfg, _BL_WALK),
     ("Mjlab-VelStand-Flat-Backlash-MicroDuck", make_microduck_velstand_env_cfg, {}, MicroduckVelStandRlCfg, _BL_ALLCOL),
     ("Mjlab-VelStand-Rough-Backlash-MicroDuck", make_microduck_velstand_env_cfg, {"rough": True}, MicroduckVelStandRlCfg, _BL_ALLCOL),
     ("Mjlab-StandUp-Flat-Backlash-MicroDuck", make_microduck_standup_env_cfg, {}, MicroduckStandUpRlCfg, _BL_ALLCOL),
